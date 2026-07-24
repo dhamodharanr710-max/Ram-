@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<title>ஸ்ரீ ராம் வொர்கர்ஸ்</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#12181f;
+    --steel:#2b3542;
+    --steel-light:#4a5768;
+    --rust:#d9631a;
+    --rust-dark:#a8460f;
+    --amber:#f2a531;
+    --bone:#eee7d8;
+    --grid:#2f3a48;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:#0b0f14;}
+  body{
+    font-family:'Noto Sans Tamil','Rajdhani',sans-serif;
+    display:flex; justify-content:center; padding:32px 12px;
+  }
+
+  .poster{
+    width:900px;
+    max-width:100%;
+    background:
+      radial-gradient(ellipse 900px 500px at 50% -10%, #1c2530 0%, var(--navy) 55%),
+      var(--navy);
+    color:var(--bone);
+    position:relative;
+    overflow:hidden;
+    border:1px solid #3a4553;
+    box-shadow:0 30px 80px rgba(0,0,0,.6);
+  }
+
+  /* blueprint grid texture */
+  .poster::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:34px 34px;
+    opacity:.35;
+    pointer-events:none;
+  }
+
+  /* diagonal hazard band top */
+  .hazard{
+    height:14px; width:100%;
+    background:repeating-linear-gradient(135deg, var(--amber) 0 22px, var(--navy) 22px 44px);
+    position:relative; z-index:2;
+  }
+  .hazard.bottom{margin-top:0;}
+
+  .content{ position:relative; z-index:2; padding:44px 52px 0; }
+
+  /* HEADER */
+  .eyebrow{
+    font-family:'Rajdhani',sans-serif;
+    letter-spacing:.35em;
+    font-size:13px;
+    color:var(--rust);
+    font-weight:700;
+    text-align:center;
+    text-transform:uppercase;
+  }
+
+  .brand{
+    text-align:center;
+    margin-top:10px;
+    font-weight:900;
+    font-size:64px;
+    line-height:1.05;
+    letter-spacing:1px;
+    background:linear-gradient(180deg, #fff 0%, var(--amber) 60%, var(--rust) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow:0 2px 0 rgba(0,0,0,.3);
+  }
+
+  .tagline{
+    text-align:center;
+    margin-top:14px;
+    font-size:19px;
+    font-weight:600;
+    color:var(--bone);
+    opacity:.92;
+  }
+  .tagline2{
+    text-align:center;
+    margin-top:4px;
+    font-size:16px;
+    font-weight:500;
+    color:var(--amber);
+    letter-spacing:.04em;
+  }
+
+  .divider{
+    display:flex; align-items:center; gap:14px;
+    margin:26px 0 8px;
+  }
+  .divider .line{flex:1; height:2px; background:linear-gradient(90deg, transparent, var(--rust), transparent);}
+  .divider .gear{width:26px; height:26px; color:var(--amber); flex-shrink:0;}
+
+  /* HERO ILLUSTRATION — dimensional staging */
+  .hero{
+    position:relative;
+    height:340px;
+    margin:8px -52px 0;
+    display:flex; align-items:flex-end; justify-content:center;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 520px 320px at 50% 40%, rgba(242,165,49,.16) 0%, rgba(242,165,49,0) 70%),
+      linear-gradient(180deg, #0d1319 0%, #141b23 55%, #1a2129 100%);
+    perspective:800px;
+  }
+  .hero .floor{
+    position:absolute; left:-10%; right:-10%; bottom:0; height:150px;
+    background:
+      repeating-linear-gradient(90deg, rgba(238,231,216,.06) 0 2px, transparent 2px 64px),
+      linear-gradient(180deg, #1c242d 0%, #0f151b 100%);
+    border-top:2px solid var(--rust);
+    transform:rotateX(55deg);
+    transform-origin:bottom;
+    box-shadow:0 -20px 40px rgba(0,0,0,.4) inset;
+  }
+  .hero .glow-strip{
+    position:absolute; left:0; right:0; bottom:148px; height:2px;
+    background:linear-gradient(90deg, transparent, var(--amber), transparent);
+    opacity:.6; filter:blur(1px);
+  }
+  .hero .shadow-pool{
+    position:absolute; bottom:146px; left:50%; transform:translateX(-50%);
+    width:360px; height:34px;
+    background:radial-gradient(ellipse, rgba(0,0,0,.65) 0%, rgba(0,0,0,0) 72%);
+    z-index:2;
+  }
+  .hero .tractor{ width:400px; height:auto; position:relative; z-index:3; margin-bottom:150px; filter:drop-shadow(0 18px 22px rgba(0,0,0,.55)); }
+  .hero .tool-left{ position:absolute; left:8px; bottom:172px; width:82px; opacity:.92; transform:rotate(-18deg); z-index:2; filter:drop-shadow(0 8px 10px rgba(0,0,0,.5)); }
+  .hero .tool-right{ position:absolute; right:10px; bottom:180px; width:74px; opacity:.92; transform:rotate(16deg); z-index:2; filter:drop-shadow(0 8px 10px rgba(0,0,0,.5)); }
+  .hero .spark{ position:absolute; width:130px; opacity:.45; z-index:1; }
+  .hero .spark.s1{ top:14px; left:44px; }
+  .hero .spark.s2{ top:6px; right:36px; }
+  .hero .beam{
+    position:absolute; top:-20%; width:220px; height:140%;
+    background:linear-gradient(180deg, rgba(242,165,49,.14), rgba(242,165,49,0));
+    z-index:1;
+  }
+  .hero .beam.b1{ left:8%; transform:skewX(-12deg); }
+  .hero .beam.b2{ right:10%; transform:skewX(12deg); }
+
+  /* SERVICES */
+  .services-title{
+    text-align:center;
+    font-size:15px;
+    letter-spacing:.28em;
+    font-weight:700;
+    color:var(--rust);
+    text-transform:uppercase;
+    margin-top:14px;
+  }
+  .services{
+    margin-top:18px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px 22px;
+  }
+  .service{
+    display:flex; align-items:center; gap:12px;
+    background:rgba(255,255,255,.03);
+    border:1px solid #384453;
+    border-left:4px solid var(--rust);
+    padding:12px 14px;
+    font-size:18px;
+    font-weight:600;
+  }
+  .service svg{width:22px; height:22px; flex-shrink:0; color:var(--amber);}
+
+  /* MECHANIC BADGE */
+  .mechanic{
+    margin-top:30px;
+    display:flex; align-items:center; justify-content:center; gap:14px;
+    background:linear-gradient(90deg, rgba(217,99,26,.12), rgba(217,99,26,.04));
+    border-top:1px solid #3a4553; border-bottom:1px solid #3a4553;
+    padding:16px 10px;
+  }
+  .mechanic svg{width:30px; height:30px; color:var(--amber);}
+  .mechanic .label{font-size:15px; color:var(--bone); opacity:.75; font-weight:500;}
+  .mechanic .name{font-size:24px; font-weight:800; color:#fff; margin-left:4px;}
+
+  /* ADDRESS + CONTACT */
+  .lower{
+    margin-top:0;
+    padding:30px 52px 0;
+    display:grid; grid-template-columns:1fr 1fr; gap:26px;
+    position:relative; z-index:2;
+  }
+  .card{ }
+  .card .head{
+    display:flex; align-items:center; gap:10px;
+    font-size:14px; letter-spacing:.2em; font-weight:700; color:var(--amber);
+    text-transform:uppercase; margin-bottom:10px;
+  }
+  .card .head svg{width:20px; height:20px;}
+  .card .body{font-size:19px; line-height:1.55; font-weight:600; color:var(--bone);}
+
+  .phone-block{
+    text-align:center;
+    margin:34px 52px 0;
+    padding:22px 20px;
+    background:var(--rust);
+    background:linear-gradient(135deg, var(--rust) 0%, var(--rust-dark) 100%);
+    position:relative;
+    clip-path:polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  }
+  .phone-block .call-label{
+    font-size:15px; letter-spacing:.3em; font-weight:700; color:#2a1204; text-transform:uppercase;
+  }
+  .phone-block .number{
+    font-family:'Oswald','Rajdhani',sans-serif;
+    font-size:46px; font-weight:700; color:#fff; letter-spacing:.05em; margin-top:4px;
+    text-shadow:0 2px 4px rgba(0,0,0,.3);
+  }
+
+  .quote{
+    text-align:center;
+    margin:26px 52px 0;
+    font-size:15px;
+    font-weight:600;
+    color:var(--amber);
+    opacity:.9;
+    letter-spacing:.02em;
+  }
+
+  .footer-space{height:36px;}
+
+  @media (max-width:640px){
+    .content{padding:32px 22px 0;}
+    .brand{font-size:40px;}
+    .services{grid-template-columns:1fr;}
+    .lower{grid-template-columns:1fr; padding:26px 22px 0;}
+    .hero{margin:8px -22px 0; height:170px;}
+    .hero .tractor{width:250px;}
+    .phone-block{margin:30px 22px 0;}
+    .phone-block .number{font-size:32px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="poster">
+  <div class="hazard"></div>
+
+  <div class="content">
+    <div class="eyebrow">விவசாய இயந்திரங்கள் சேவை மையம்</div>
+    <div class="brand">ஸ்ரீ ராம்<br>வொர்கர்ஸ்</div>
+    <div class="tagline">அசெம்பிள் • டிச்அசெம்பிள் • பழுதுபார்ப்பு சேவைகள்</div>
+    <div class="tagline2">அனைத்து வகையான விவசாய இயந்திரங்களுக்கும்</div>
+
+    <div class="divider">
+      <div class="line"></div>
+      <svg class="gear" viewBox="0 0 24 24" fill="currentColor"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zm9.4 4a7.4 7.4 0 00-.14-1.4l2.1-1.63a.5.5 0 00.12-.64l-2-3.44a.5.5 0 00-.6-.22l-2.48 1a7.5 7.5 0 00-1.2-.7l-.38-2.62a.5.5 0 00-.5-.42h-4a.5.5 0 00-.5.42l-.38 2.62c-.43.18-.83.4-1.2.7l-2.48-1a.5.5 0 00-.6.22l-2 3.44a.5.5 0 00.12.64l2.1 1.63A7.4 7.4 0 002.6 12c0 .47.05.94.14 1.4l-2.1 1.63a.5.5 0 00-.12.64l2 3.44c.13.22.4.31.6.22l2.48-1c.37.3.77.52 1.2.7l.38 2.62c.05.25.26.42.5.42h4c.24 0 .45-.17.5-.42l.38-2.62c.43-.18.83-.4 1.2-.7l2.48 1c.2.09.47 0 .6-.22l2-3.44a.5.5 0 00-.12-.64l-2.1-1.63c.09-.46.14-.93.14-1.4z"/></svg>
+      <div class="line"></div>
+    </div>
+
+    <!-- HERO ILLUSTRATION: 3D-shaded tractor + tools, staged on a workshop floor -->
+    <div class="hero">
+      <div class="beam b1"></div>
+      <div class="beam b2"></div>
+      <svg class="spark s1" viewBox="0 0 100 100" fill="none" stroke="#f2a531" stroke-width="2"><path d="M50 5 L54 40 L85 20 L58 48 L92 55 L56 58 L68 90 L46 62 L28 88 L36 55 L8 60 L38 46 L15 15 L48 38 Z"/></svg>
+      <svg class="spark s2" viewBox="0 0 100 100" fill="none" stroke="#f2a531" stroke-width="2"><path d="M50 5 L54 40 L85 20 L58 48 L92 55 L56 58 L68 90 L46 62 L28 88 L36 55 L8 60 L38 46 L15 15 L48 38 Z"/></svg>
+
+      <!-- wrench left -->
+      <svg class="tool-left" viewBox="0 0 64 64" fill="none">
+        <defs>
+          <linearGradient id="toolGradL" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff6e8"/>
+            <stop offset="55%" stop-color="#cfc4ac"/>
+            <stop offset="100%" stop-color="#8f8571"/>
+          </linearGradient>
+        </defs>
+        <path d="M46 6a14 14 0 00-18.8 16.4L4 45.6l6.4 6.4 23.2-23.2A14 14 0 0058 12l-9 9-8-8 9-9z" fill="url(#toolGradL)"/>
+      </svg>
+      <!-- spanner right -->
+      <svg class="tool-right" viewBox="0 0 64 64" fill="none">
+        <defs>
+          <linearGradient id="toolGradR" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff6e8"/>
+            <stop offset="55%" stop-color="#cfc4ac"/>
+            <stop offset="100%" stop-color="#8f8571"/>
+          </linearGradient>
+        </defs>
+        <rect x="29" y="6" width="6" height="40" rx="2" fill="url(#toolGradR)"/>
+        <circle cx="32" cy="10" r="9" fill="none" stroke="url(#toolGradR)" stroke-width="5"/>
+        <path d="M20 48h24l-6 10H26z" fill="url(#toolGradR)"/>
+      </svg>
+
+      <div class="shadow-pool"></div>
+
+      <!-- tractor: rendered with gradients, highlights and core shadows for a dimensional look -->
+      <svg class="tractor" viewBox="0 0 400 230" fill="none">
+        <defs>
+          <linearGradient id="bodyRed" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f0824a"/>
+            <stop offset="45%" stop-color="#d9631a"/>
+            <stop offset="100%" stop-color="#8f3d0c"/>
+          </linearGradient>
+          <linearGradient id="bodyRedTop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffb27a"/>
+            <stop offset="100%" stop-color="#d9631a"/>
+          </linearGradient>
+          <linearGradient id="hoodGrad" x1="0" y1="0" x2="1" y2="0.3">
+            <stop offset="0%" stop-color="#ffc994"/>
+            <stop offset="40%" stop-color="#e2701f"/>
+            <stop offset="100%" stop-color="#9a4210"/>
+          </linearGradient>
+          <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#dff3ff"/>
+            <stop offset="55%" stop-color="#8fbfd6"/>
+            <stop offset="100%" stop-color="#3d5a68"/>
+          </linearGradient>
+          <linearGradient id="steelGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f4efe2"/>
+            <stop offset="100%" stop-color="#b6ac95"/>
+          </linearGradient>
+          <radialGradient id="tireGrad" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#3a3f45"/>
+            <stop offset="60%" stop-color="#181b1e"/>
+            <stop offset="100%" stop-color="#050607"/>
+          </radialGradient>
+          <radialGradient id="rimGrad" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#ffe2b8"/>
+            <stop offset="55%" stop-color="#e2701f"/>
+            <stop offset="100%" stop-color="#7a3208"/>
+          </radialGradient>
+        </defs>
+
+        <!-- exhaust pipe -->
+        <rect x="118" y="18" width="11" height="48" rx="3" fill="url(#steelGrad)"/>
+        <rect x="111" y="12" width="25" height="11" rx="3" fill="url(#steelGrad)"/>
+        <ellipse cx="123.5" cy="18" rx="5.5" ry="2.5" fill="#3a3f45"/>
+
+        <!-- cab frame -->
+        <path d="M150 58 L150 120 L230 120 L230 76 L196 58 Z" fill="url(#glassGrad)" opacity="0.55"/>
+        <path d="M150 58 L150 120 L230 120 L230 76 L196 58 Z" fill="none" stroke="url(#steelGrad)" stroke-width="6" stroke-linejoin="round"/>
+        <line x1="150" y1="58" x2="150" y2="120" stroke="url(#steelGrad)" stroke-width="6"/>
+        <line x1="190" y1="60" x2="190" y2="120" stroke="#9a4210" stroke-width="3" opacity="0.5"/>
+        <!-- glass highlight -->
+        <path d="M158 64 L158 100 L178 100 L178 64Z" fill="#ffffff" opacity="0.18"/>
+
+        <!-- hood / engine bay (angled, catches light) -->
+        <path d="M230 96 L292 100 L292 120 L230 120Z" fill="url(#hoodGrad)"/>
+        <path d="M230 96 L292 100 L292 106 L230 110Z" fill="#ffd8ab" opacity="0.45"/>
+        <rect x="288" y="102" width="30" height="16" rx="3" fill="url(#steelGrad)"/>
+
+        <!-- main body -->
+        <path d="M60 152 L60 120 L150 120 L230 120 L344 120 L344 152 Z" fill="url(#bodyRed)"/>
+        <path d="M60 120 L150 120 L230 120 L344 120 L344 128 L60 128 Z" fill="url(#bodyRedTop)"/>
+        <path d="M60 120 L18 152 L60 152 Z" fill="#7a3208"/>
+        <!-- rear fender -->
+        <path d="M254 122 Q290 96 328 122" fill="none" stroke="url(#steelGrad)" stroke-width="6"/>
+        <!-- side panel shading -->
+        <rect x="150" y="130" width="150" height="6" fill="#7a3208" opacity="0.5"/>
+
+        <!-- exhaust cap / lower chassis -->
+        <rect x="286" y="152" width="94" height="11" fill="#3a3f45"/>
+
+        <!-- BIG REAR WHEEL -->
+        <circle cx="292" cy="176" r="48" fill="url(#tireGrad)"/>
+        <circle cx="292" cy="176" r="48" fill="none" stroke="#000" stroke-width="1" opacity="0.4"/>
+        <circle cx="292" cy="176" r="38" fill="none" stroke="#050607" stroke-width="3" opacity="0.6"/>
+        <circle cx="292" cy="176" r="17" fill="url(#rimGrad)"/>
+        <circle cx="292" cy="176" r="17" fill="none" stroke="#5a2506" stroke-width="1.5"/>
+        <g stroke="url(#steelGrad)" stroke-width="4.5">
+          <line x1="292" y1="164" x2="292" y2="188"/>
+          <line x1="280" y1="176" x2="304" y2="176"/>
+          <line x1="283" y1="167" x2="301" y2="185"/>
+          <line x1="283" y1="185" x2="301" y2="167"/>
+        </g>
+        <!-- tread marks -->
+        <g stroke="#000" stroke-width="2" opacity="0.35">
+          <path d="M254 176a38 38 0 0176 0" fill="none" stroke-dasharray="3 6"/>
+        </g>
+        <!-- specular highlight on tire -->
+        <ellipse cx="272" cy="156" rx="10" ry="6" fill="#8a9099" opacity="0.35"/>
+
+        <!-- SMALL FRONT WHEEL -->
+        <circle cx="92" cy="186" r="27" fill="url(#tireGrad)"/>
+        <circle cx="92" cy="186" r="20" fill="none" stroke="#050607" stroke-width="2" opacity="0.6"/>
+        <circle cx="92" cy="186" r="9.5" fill="url(#rimGrad)"/>
+        <ellipse cx="82" cy="170" rx="6" ry="4" fill="#8a9099" opacity="0.35"/>
+
+        <!-- axle link -->
+        <path d="M92 158 L150 145 L200 148" stroke="url(#steelGrad)" stroke-width="7" stroke-linecap="round" fill="none"/>
+
+        <!-- headlight -->
+        <circle cx="342" cy="130" r="6" fill="#ffe9b8"/>
+        <circle cx="342" cy="130" r="6" fill="none" stroke="#7a3208" stroke-width="1.5"/>
+
+        <!-- steering wheel hint -->
+        <circle cx="172" cy="96" r="9" fill="none" stroke="#5a2506" stroke-width="3" opacity="0.7"/>
+
+        <!-- ground contact shadow (baked into art for extra depth) -->
+        <ellipse cx="200" cy="222" rx="190" ry="8" fill="#000" opacity="0.35"/>
+      </svg>
+
+      <div class="glow-strip"></div>
+      <div class="floor"></div>
+    </div>
+
+    <div class="services-title">எங்கள் சேவைகள்</div>
+    <div class="services">
+      <div class="service">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-3.5 3.5m0 0L7 13l4 4 3.5-3.5m-3.5-3.5L14 6m0 0l3-3 4 4-3 3m-4-4l4 4"/></svg>
+        டிராக்டர் பழுதுபார்ப்பு
+      </div>
+      <div class="service">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>
+        ஹார்வெஸ்டர் பழுதுபார்ப்பு
+      </div>
+      <div class="service">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4"/></svg>
+        ரோட்டாவேட்டர் சேவை
+      </div>
+      <div class="service">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="10" rx="1"/><path d="M8 8V5a2 2 0 012-2h4a2 2 0 012 2v3"/></svg>
+        எஞ்சின் முழுமையான பழுதுபார்ப்பு
+      </div>
+      <div class="service">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v6a3 3 0 003 3h0a3 3 0 003-3V3M9 12v9M15 8h4a2 2 0 012 2v2a2 2 0 01-2 2h-2v6"/></svg>
+        ஹைட்ராலிக் அமைப்பு பழுதுபார்ப்பு
+      </div>
+      <div class="service">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21l4-1 11-11-3-3L4 17l-1 4z"/><path d="M14 6l3 3"/></svg>
+        வெல்டிங் & ஃபேப்ரிகேஷன்
+      </div>
+    </div>
+    <div class="service" style="grid-column:1/-1; justify-content:center; margin-top:2px;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0116 0M4 12v6a2 2 0 002 2h1v-6H4zm16 0v6a2 2 0 01-2 2h-1v-6h3z"/></svg>
+      அனைத்து விவசாய இயந்திரங்களின் பராமரிப்பு
+    </div>
+  </div>
+
+  <div class="mechanic">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+    <span class="label">மெக்கானிக்:</span><span class="name">ராமச்சந்திரன்</span>
+  </div>
+
+  <div class="lower">
+    <div class="card">
+      <div class="head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7.4 7-13a7 7 0 10-14 0c0 5.6 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        முகவரி
+      </div>
+      <div class="body">
+        தெடாவூர்,<br>
+        கெங்கவல்லி வட்டம்,<br>
+        சேலம் மாவட்டம்,<br>
+        தமிழ்நாடு, இந்தியா
+      </div>
+    </div>
+    <div class="card">
+      <div class="head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.5 2.1L8 9.7a16 16 0 006.3 6.3l1.2-1.2a2 2 0 012.1-.5c.9.3 1.8.5 2.7.6a2 2 0 011.7 2.1z"/></svg>
+        ஏன் எங்களை தேர்வு செய்ய வேண்டும்
+      </div>
+      <div class="body">
+        அனுபவம் மிக்க கை வண்ணம்,<br>
+        விரைவான சேவை,<br>
+        நியாயமான விலை
+      </div>
+    </div>
+  </div>
+
+  <div class="phone-block">
+    <div class="call-label">தொடர்புக்கு அழையுங்கள்</div>
+    <div class="number">99407 87872</div>
+  </div>
+
+  <div class="quote">"தரமான வேலை • நம்பகமான சேவை • வாடிக்கையாளர் திருப்தியே எங்கள் இலக்கு"</div>
+
+  <div class="footer-space"></div>
+  <div class="hazard bottom"></div>
+</div>
+
+</body>
+</html>
